@@ -16,7 +16,7 @@ export default defineConfig({
     unstubGlobals: true,
     coverage: {
       provider: 'v8',
-      reporter: ['text', 'html', 'lcov'],
+      reporter: ['text', 'html'],
       reportsDirectory: path.resolve(__dirname, 'coverage'),
     },
   },
