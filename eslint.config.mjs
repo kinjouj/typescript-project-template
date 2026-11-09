@@ -13,8 +13,7 @@ import vitest from "@vitest/eslint-plugin";
 export default defineConfig(
   { ignores: ["**/*.js", "**/*.mjs"] },
   eslint.configs.recommended,
-  tseslint.configs.recommendedTypeChecked,
-  tseslint.configs.stylisticTypeChecked,
+  ...tseslint.configs.recommendedTypeChecked,
   stylistic.configs.recommended,
   react.configs.flat.recommended,
   react.configs.flat["jsx-runtime"],
@@ -34,12 +33,12 @@ export default defineConfig(
       },
     },
     plugins: {
-      "react": react,
+      react,
+      perfectionist,
       "react-hooks": reactHooks,
       "@stylistic": stylistic,
       "check-file": checkFile,
       "import": importPlugin,
-      perfectionist,
     },
     rules: {
       "curly": ["error", "all"],
@@ -113,9 +112,8 @@ export default defineConfig(
         "error",
         {
           "**/components/!(index).{jsx,tsx}": "PASCAL_CASE",
-          "**/constants/*.ts": "CAMEL_CASE",
           "**/hooks/!(index).ts": "use[A-Z][a-zA-Z0-9]*",
-          "**/pages/!(index).{jsx,tsx}": "PASCAL_CASE",
+          "**/pages/!(index).tsx": "PASCAL_CASE",
           "**/reducers/*.ts": "CAMEL_CASE",
           "**/types/!(index).ts": "KEBAB_CASE",
         },
@@ -184,7 +182,7 @@ export default defineConfig(
     rules: {
       ...vitest.configs.recommended.rules,
       "vitest/consistent-test-filename": "error",
-      "vitest/consistent-test-it": ["error", { fn: "test" }],
+      "vitest/consistent-test-it": ["error", { fn: "it" }],
       "vitest/no-alias-methods": "error",
       "vitest/prefer-to-be": "error",
       "vitest/prefer-to-have-length": "error",

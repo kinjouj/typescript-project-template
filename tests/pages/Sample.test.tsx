@@ -7,7 +7,7 @@ describe('Sample', () => {
     vi.clearAllMocks();
   });
 
-  test('<Sample>', () => {
+  it('<Sample>', () => {
     const data = { data: { message: 'Sample test' } };
     render(
       <MemoryRouter initialEntries={['/sample']}>
