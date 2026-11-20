@@ -48,7 +48,6 @@ export default defineConfig(
       "no-restricted-imports": ["error", { "paths": ["./"] }],
       "no-unused-expressions": "error",
       "@stylistic/arrow-parens": ["error", "always"],
-      "@stylistic/array-bracket-spacing": ["error", "never"],
       "@stylistic/brace-style": ["error", "1tbs", { allowSingleLine: true }],
       "@stylistic/comma-dangle": [
         "error",
@@ -58,6 +57,7 @@ export default defineConfig(
           "functions": "ignore",
         },
       ],
+      "@stylistic/jsx-closing-bracket-location": "off",
       "@stylistic/jsx-one-expression-per-line": "off",
       "@stylistic/jsx-quotes": ["error", "prefer-double"],
       "@stylistic/max-statements-per-line": ["error", { max: 2 }],
@@ -89,6 +89,7 @@ export default defineConfig(
       ],
       "@typescript-eslint/no-floating-promises": "error",
       "@typescript-eslint/no-non-null-assertion": "error",
+      "@typescript-eslint/no-unused-expressions": "off",
       "@typescript-eslint/no-unused-vars": [
         "warn",
         {
