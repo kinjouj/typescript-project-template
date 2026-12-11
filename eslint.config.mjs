@@ -43,6 +43,7 @@ export default defineConfig(
     rules: {
       "curly": ["error", "all"],
       "eqeqeq": ["error", "always", { "null": "always" }],
+      "max-len": ["error", { "code": 140, "tabWidth": 2, "ignoreTrailingComments": true }],
       "no-empty": ["error", { allowEmptyCatch: false }],
       "no-constant-condition": "error",
       "no-restricted-imports": ["error", { "paths": ["./"] }],
