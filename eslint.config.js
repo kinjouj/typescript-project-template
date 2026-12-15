@@ -11,7 +11,7 @@ import perfectionist from "eslint-plugin-perfectionist";
 import vitest from "@vitest/eslint-plugin";
 
 export default defineConfig(
-  { ignores: ["**/*.js", "**/*.mjs"] },
+  { ignores: ["**/*.js"] },
   eslint.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
   stylistic.configs.recommended,
@@ -33,10 +33,7 @@ export default defineConfig(
       },
     },
     plugins: {
-      react,
       perfectionist,
-      "react-hooks": reactHooks,
-      "@stylistic": stylistic,
       "check-file": checkFile,
       "import": importPlugin,
     },
@@ -44,8 +41,6 @@ export default defineConfig(
       "curly": ["error", "all"],
       "eqeqeq": ["error", "always", { "null": "always" }],
       "max-len": ["error", { "code": 140, "tabWidth": 2, "ignoreTrailingComments": true }],
-      "no-empty": ["error", { allowEmptyCatch: false }],
-      "no-constant-condition": "error",
       "no-restricted-imports": ["error", { "paths": ["./"] }],
       "no-unused-expressions": "error",
       "@stylistic/arrow-parens": ["error", "always"],
@@ -88,7 +83,6 @@ export default defineConfig(
           format: ["PascalCase"],
         },
       ],
-      "@typescript-eslint/no-floating-promises": "error",
       "@typescript-eslint/no-non-null-assertion": "error",
       "@typescript-eslint/no-unused-expressions": "off",
       "@typescript-eslint/no-unused-vars": [

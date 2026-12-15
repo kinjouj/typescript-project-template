@@ -17,7 +17,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
-      reportsDirectory: path.resolve(__dirname, 'coverage'),
+      reportsDirectory: 'coverage',
     },
   },
 });
