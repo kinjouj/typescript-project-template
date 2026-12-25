@@ -6,23 +6,27 @@ export default defineConfig({
     react(),
   ],
   build: {
-    //minify: 'esbuild',
-    minify: false,
     outDir: './build',
     emptyOutDir: false,
     copyPublicDir: false,
-    rollupOptions: {
-      onwarn(warning, warn) {
-        if (warning.code === 'MODULE_LEVEL_DIRECTIVE') {
-          return;
-        }
-
-        warn(warning);
-      },
+    rolldownOptions: {
       input: {
         app: 'index.html',
       },
       output: {
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor',
+              test: /node_modules/,
+            },
+            {
+              name: 'react',
+              test: /node_modules[\\/]react/,
+              priority: 1,
+            },
+          ],
+        },
         entryFileNames: 'js/app.js',
         chunkFileNames: 'js/[name]-[hash].js',
       },
